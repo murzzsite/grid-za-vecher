@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Выберите куда прислать доступ | GRID Family</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="gridich-favicon-transparent.png" type="image/png">
+  <link rel="stylesheet" href="assets/index.css">
+  
+  <style>
+    :root {
+      --thanks-bg: #001426;
+      --thanks-card: #001b31;
+      --thanks-border: #164561;
+      --thanks-text: #f7f9ff;
+      --thanks-gold: #ffc400;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--thanks-bg); }
+    body {
+      min-width: 320px;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--thanks-text);
+      background: var(--thanks-bg);
+      font-family: Inter, Arial, sans-serif;
+    }
+    .thanks-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px 16px;
+    }
+    .thanks-card {
+      width: min(100%, 920px);
+      padding: 54px 56px 56px;
+      text-align: center;
+      background: var(--thanks-card);
+      border: 1px solid var(--thanks-border);
+      border-radius: 22px;
+    }
+    .thanks-card h1 {
+      margin: 18px auto 14px;
+      max-width: 760px;
+      color: var(--thanks-text);
+      font: 52px/1.02 Impact, "Arial Narrow", sans-serif;
+      text-transform: none;
+    }
+    .thanks-lead {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      color: #dce9f5;
+      font-size: 19px;
+      line-height: 1.45;
+    }
+    .thanks-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .thanks-actions .cta {
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 14px 18px;
+      color: #fff;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: filter .2s ease, transform .2s ease;
+    }
+    .thanks-actions .cta:hover { filter: brightness(1.08); }
+    .thanks-actions .cta:active { transform: translateY(1px); }
+    .thanks-actions .cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .thanks-actions img {
+      flex: 0 0 28px;
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+    .cta-copy { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; }
+    .cta-note { margin-top: 4px; font-size: 11px; font-weight: 600; opacity: .86; }
+    .thanks-telegram { background: linear-gradient(135deg, #50b8ee, #229ed9); }
+    .thanks-vk { background: linear-gradient(135deg, #2688eb, #0077ff); }
+    .thanks-max { background: linear-gradient(135deg, #7864ff, #4b7dff); }
+    @media (min-width: 701px) {
+      .thanks-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .thanks-page { padding: 14px; }
+      .thanks-card { padding: 38px 20px; }
+      .thanks-card h1 { font-family: "Arial Black", Inter, Arial, sans-serif; font-size: 36px; }
+      .thanks-lead { margin-bottom: 24px; font-size: 17px; }
+      .thanks-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="thanks-page">
+    <section class="thanks-card">
+      <h1>Выберите куда прислать доступ</h1>
+      <div class="thanks-actions">
+        <a
+          class="cta thanks-telegram"
+          href="https://my.winwinbot.com/bot/Grid_Bot_bot?uuid=3f4eea44-d64b-4bc7-86f2-07c0777c10c3&amp;redir=true"
+          target="_blank"
+          rel="noopener noreferrer"
+        ><img src="telegram-logo.svg" alt="" aria-hidden="true"><span class="cta-copy"><span>Telegram</span><small class="cta-note">без VPN не работает</small></span></a>
+        <a
+          class="cta thanks-vk"
+          href="https://vk.ru/app5898182_-217586035#s=3803746"
+          target="_blank"
+          rel="noopener noreferrer"
+        ><img src="vk-logo.svg" alt="" aria-hidden="true">ВКонтакте</a>
+        <a
+          class="cta thanks-max"
+          href="https://max.ru/id290104707277_bot?start=s=3824307"
+          target="_blank"
+          rel="noopener noreferrer"
+        ><img src="max-logo.svg" alt="" aria-hidden="true">MAX</a>
+      </div>
+    </section>
+  </main>
+
+  
+  <script src="thanks.js"></script>
+</body>
+</html>
