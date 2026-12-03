@@ -1,6 +1,6 @@
 const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/FXJMP8TE6U';
 // Ссылки на документы. Когда клиент пришлёт свои адреса, поменять только здесь.
-const LEGAL_DOCS = { consent: 'consent.html', policy: 'privacy.html' };
+const LEGAL_DOCS = { consent: 'https://grid-family.ru/salegridbot/personal-data.html#consent', policy: 'https://grid-family.ru/privacy-policy.html' };
 const CONSENT_VERSION = 'consent-v1 2026-12-03';
 document.querySelectorAll('[data-legal]').forEach(a => { const u = LEGAL_DOCS[a.dataset.legal]; if (u) a.href = u; });
 // Код заявки: 8 символов, латиница + цифры (без похожих 0/O, 1/I)
