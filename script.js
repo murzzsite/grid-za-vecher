@@ -1,4 +1,21 @@
 const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/FXJMP8TE6U';
+// Ссылки на документы. Когда клиент пришлёт свои адреса, поменять только здесь.
+const LEGAL_DOCS = { consent: 'consent.html', policy: 'privacy.html' };
+const CONSENT_VERSION = 'consent-v1 2026-12-03';
+document.querySelectorAll('[data-legal]').forEach(a => { const u = LEGAL_DOCS[a.dataset.legal]; if (u) a.href = u; });
+// Код заявки: 8 символов, латиница + цифры (без похожих 0/O, 1/I)
+function makeLeadCode() {
+  const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', out = [];
+  const rnd = new Uint32Array(8);
+  try { crypto.getRandomValues(rnd); } catch (e) { for (let i = 0; i < 8; i++) rnd[i] = Math.floor(Math.random() * 4294967296); }
+  for (let i = 0; i < 8; i++) out.push(abc[rnd[i] % abc.length]);
+  return out.join('');
+}
+// Локальное время с часовым поясом: 2026-12-03T17:45:10+03:00
+function localIso(d) {
+  const p = n => String(n).padStart(2, '0'), off = -d.getTimezoneOffset(), a = Math.abs(off);
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds()) + (off >= 0 ? '+' : '-') + p(Math.floor(a / 60)) + ':' + p(a % 60);
+}
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const modal = $('#modal'), form = $('#leadForm'), err = $('#formErr');
@@ -32,6 +49,8 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/FXJMP8TE6U'
   phone.addEventListener('input', () => { phone.value = fmt(phone.value); });
 
   const say = t => { err.textContent = t; err.hidden = !t; };
+  const agreeBox = form.querySelector('.agree-box');
+  form.elements.consent.addEventListener('change', () => { if (form.elements.consent.checked) { agreeBox.classList.remove('need'); say(''); } });
   form.addEventListener('submit', async e => {
     e.preventDefault();
     if (form.elements._gotcha.value) return;
@@ -40,14 +59,22 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/FXJMP8TE6U'
     if (!name) return say('Введите имя');
     if (digits.length < 10 || (digits[0] === '7' && digits.length !== 11)) return say('Введите полный номер с кодом страны, например +7 999 000-00-00');
     if (!/^\S+@\S+\.\S+$/.test(mail)) return say('Введите корректный e-mail');
+    if (!form.elements.consent.checked) { agreeBox.classList.add('need'); form.elements.consent.focus(); return say('Отметьте галочку согласия на обработку персональных данных: без неё мы не сможем записать вас на вебинар'); }
     say('');
+    const now = new Date(), code = makeLeadCode();
     const btn = form.querySelector('button[type=submit]'), lbl = btn.querySelector('.lbl'), orig = lbl.textContent;
     btn.disabled = true; lbl.textContent = 'Отправляем…';
     const payload = { name, phone: ph, email: mail, comment: 'Регистрация на вебинар «GRID-бот за один вечер»', page_url: location.href };
+    payload['Код заявки'] = code;
+    payload['Согласие на обработку ПДн'] = 'да';
+    payload['Время согласия (локальное)'] = localIso(now);
+    payload['Время согласия (UTC)'] = now.toISOString();
+    payload['Версия текста согласия'] = CONSENT_VERSION;
     KEYS.forEach(k => { if (store[k]) payload[k] = store[k]; });
     try {
       const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
       if (!r.ok) throw new Error('HTTP ' + r.status);
+      try { sessionStorage.setItem('gf_lead_code', code); } catch (e) {}
       location.assign('thanks.html' + location.search);
     } catch (x) {
       console.error(x); say('Не удалось отправить заявку. Попробуйте ещё раз.');

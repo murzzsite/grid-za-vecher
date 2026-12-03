@@ -21,9 +21,12 @@
       <label>Ваше имя<input required name="name" autocomplete="name" placeholder="Александр"></label>
       <label>Телефон<input required name="phone" autocomplete="tel" type="tel" inputmode="tel" placeholder="+ код страны и номер" maxlength="25" title="Введите полный номер с кодом страны"></label>
       <label>E-mail<input required name="email" autocomplete="email" type="email" placeholder="mail@example.ru"></label>
+      <div class="agree-box">
+        <label class="agree"><input type="checkbox" name="consent" value="yes" required aria-describedby="agreeDocs"><span>Даю согласие на обработку моих персональных данных для регистрации и участия в вебинаре</span></label>
+        <p class="agree__docs" id="agreeDocs"><a data-legal="consent" href="consent.html" target="_blank" rel="noopener">Согласие</a><a data-legal="policy" href="privacy.html" target="_blank" rel="noopener">Политика</a></p>
+      </div>
       <button class="cta" type="submit"><span class="lbl">Получить доступ и видео</span> <span aria-hidden="true">→</span></button>
       <div class="form-error" id="formErr" role="alert" hidden></div>
-      <small>Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</small>
     </form>
   </div>
 </div>
